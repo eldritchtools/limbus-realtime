@@ -41,11 +41,15 @@ defmodule LimbusRealtime.Realtime.Components.Chat.Component do
           participant = %{
             id: user.participant_id,
             display_name: user.display_name,
+            is_hidden: user.is_hidden,
             connection_count: 1
           }
 
           {participant,
-           [{:broadcast_presence, :joined, %{display_name: participant.display_name}}]}
+           [
+             {:broadcast_presence, :joined,
+              %{id: participant.id, is_hidden: participant.is_hidden}}
+           ]}
 
         participant ->
           {
@@ -90,7 +94,13 @@ defmodule LimbusRealtime.Realtime.Components.Chat.Component do
             1 ->
               {
                 Map.delete(state.participants, participant.id),
-                [{:broadcast_presence, :left, %{display_name: participant.display_name}}]
+                [
+                  {:broadcast_presence, :left,
+                   %{
+                     id: participant.id,
+                     is_hidden: participant.is_hidden
+                   }}
+                ]
               }
 
             _ ->

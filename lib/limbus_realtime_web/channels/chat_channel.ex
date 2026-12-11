@@ -12,6 +12,7 @@ defmodule LimbusRealtimeWeb.ChatChannel do
       connection_id: socket.assigns.connection.id,
       participant_id: "#{payload["client_id"]}:#{name}",
       display_name: name,
+      is_hidden: payload["hidden"] || false,
       is_developer: LimbusRealtimeWeb.SpecialUsers.is_developer(payload["client_id"])
     }
 
